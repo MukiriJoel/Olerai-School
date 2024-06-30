@@ -13,9 +13,10 @@ jobs:
       uses: actions/checkout@v4.1.1
     
     - name: 📂 Sync files
-      uses: SamKirkland/FTP-Deploy-Action@4.3.2
+      uses: SamKirkland/FTP-Deploy-Action@4.3.5
       with:
         server: ftp.oleraischools.sc.ke
         username: ${{ secrets.ftp_username }}
         password: ${{ secrets.ftp_password }}
+        port: 21
   
