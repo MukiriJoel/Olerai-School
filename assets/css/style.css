@@ -770,3 +770,9 @@
         transform: rotate(90deg);
     }
 }
+
+@media(max-width:480px){
+    .display-5{
+        font-size: calc(.85rem + 2.1vw) !important;
+    }
+}
