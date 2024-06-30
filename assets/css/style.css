@@ -83,6 +83,7 @@
 /*** Topbar Start ***/
 .fixed-top .container {
     transition: 0.5s;
+    max-width: 100%;
 }
 
 .topbar {
@@ -116,8 +117,9 @@
 
 .navbar .navbar-nav .nav-link {
     padding: 10px 15px;
-    font-size: 16px;
+    font-size: 18px;
     transition: .5s;
+    font-family: "jost",sans-serif;
 }
 
 .navbar .navbar-nav .nav-link:hover,
@@ -214,6 +216,7 @@
 
 .carousel-header #carouselId.carousel {
     position: relative;
+    margin-top: 116px;
 }
 
 .carousel-header #carouselId.carousel .carousel-indicators {
@@ -251,11 +254,13 @@
 
 /*** Single Page Hero Header Start ***/
 .bg-breadcrumb {
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(../img/breadcrumb-bg.jpg);
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(../img/osk/IMG_4199_compressed.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
     padding: 100px 0 0 0;
+    margin-top: 116px;
+    
 }
 /*** Single Page Hero Header End ***/
 
@@ -601,7 +606,7 @@
 }
 
 .gallery .gallery-item:hover .gallery-content .gallery-inner {
-    background: rgba(249, 195, 123, 1);
+    /* background: rgba(249, 195, 123, 1); */
     padding: 50px 0;
     display: flex;
     flex-direction: column;
@@ -611,7 +616,7 @@
 
 .gallery .gallery-item .search-icon {
     position: absolute;
-    top: 50%;
+    top: 75%;
     left: 50%;
     transform: translate(-50%, -50%);
     margin-top: -80px;
@@ -733,3 +738,35 @@
     background: var(--bs-dark) !important;
 }
 /*** copyright end ***/
+
+#campusTabs.nav.nav-tabs{
+    border: none !important;
+}
+#campusTabs.nav-tabs .nav-link{
+    justify-content: space-between;
+    display: flex;
+}
+#campusTabs.nav-tabs .nav-link:hover{
+    border:1px solid #c69350;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+#campusTabs.nav-tabs .nav-link.active{
+    border:1px solid #c69350;
+    transition: .3s ease-in-out;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    color:#c69350;
+ 
+}
+#campusTabs.nav-tabs a.nav-link i{
+    margin-top:5px;
+}
+.tab-content > .tab-pane:target {
+    display: block !important;
+}
+@media(max-width:768px){
+    #campusTabs.nav-tabs a.nav-link i{
+        transform: rotate(90deg);
+    }
+}
