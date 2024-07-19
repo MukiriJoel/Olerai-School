@@ -763,6 +763,11 @@
 .tab-content > .tab-pane:target {
     display: block !important;
 }
+
+#campusTabPanes .tab-pane .row{
+    padding-top: 9.5rem;
+    padding-bottom: 9.5rem;
+}
 @media(max-width:768px){
     #campusTabs.nav-tabs a.nav-link i{
         transform: rotate(90deg);
