@@ -122,6 +122,10 @@
     font-family: "jost",sans-serif;
 }
 
+a.dropdown-item{
+    font-family: "jost",sans-serif;
+}
+
 .navbar .navbar-nav .nav-link:hover,
 .navbar .navbar-nav .nav-link.active,
 .sticky-top.bg-white .navbar .navbar-nav .nav-link:hover,
