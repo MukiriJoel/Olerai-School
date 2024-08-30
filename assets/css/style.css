@@ -13,7 +13,18 @@
      opacity: 1;
  }
 /*** Spinner End ***/
-
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
+.container {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+*{
+    box-sizing: border-box !important;
+}
 .back-to-top {
     position: fixed;
     right: 30px;
