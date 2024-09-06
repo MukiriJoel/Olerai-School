@@ -617,7 +617,7 @@ a.dropdown-item{
 .gallery .gallery-item .gallery-content .gallery-inner {
     transition: 0.5s;
     background: rgba(0, 0, 0, 0.1);
-    padding-top: 40px;
+    padding-top: 106px;
 }
 
 .gallery .gallery-item:hover .gallery-content .gallery-inner {
@@ -676,6 +676,7 @@ a.dropdown-item{
 
 .volunteer .volunteer-img img {
     transition: 0.5s;
+    min-height: 224px;
 }
 
 .volunteer .volunteer-img:hover img {
@@ -786,6 +787,9 @@ a.dropdown-item{
 @media(max-width:768px){
     #campusTabs.nav-tabs a.nav-link i{
         transform: rotate(90deg);
+    }
+    .gallery .gallery-item .gallery-content .gallery-inner {
+        padding-top: 174px;
     }
 }
 
