@@ -194,7 +194,7 @@ a.dropdown-item{
 
 .carousel-header #carouselId .carousel-inner .carousel-item {
     position: relative;
-    min-height: 100vh 
+    min-height: 85vh 
 }
 
 .carousel-header #carouselId .carousel-inner .carousel-item img {
@@ -219,7 +219,9 @@ a.dropdown-item{
     background-size: cover;
    
 }
-
+.carousel-header #carouselId .carousel-inner .carousel-item .carousel-caption h4{
+    margin-top: 120% !important;
+}
 .carousel-control-prev,
 .carousel-control-next {
     opacity: 0;
