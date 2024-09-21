@@ -291,7 +291,11 @@ a.dropdown-item{
 }
 
 /*** About End ***/
-
+#extra .d-block img{
+    margin-right: auto;
+    margin-left: auto;
+    width: 300px;
+}
 
 /*** Service Start ***/
 .service .service-item {
