@@ -230,6 +230,10 @@ a.dropdown-item{
     background-size: cover;
    
 }
+
+/* .row .bg-white{
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+} */
 .carousel-header #carouselId .carousel-inner .carousel-item .carousel-caption h4{
     margin-top: 110% !important;
 }
