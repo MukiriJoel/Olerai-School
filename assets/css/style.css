@@ -80,8 +80,8 @@ body {
 }
 
 .btn-hover-bg:hover {
-    background: var(--bs-secondary) !important;
-    color: var(--bs-primary) !important;
+    background: #f6637e !important;
+    color: white !important;
 }
 
 .btn-hover-color {
@@ -89,7 +89,7 @@ body {
 }
 
 .btn-hover-color:hover {
-    color: var(--bs-secondary) !important;
+    color:white !important;
 }
 /*** Topbar Start ***/
 .fixed-top .container {
@@ -109,7 +109,7 @@ body {
 
 .topbar a:hover,
 .topbar a i:hover {
-    color: var(--bs-secondary) !important;
+    color: #f6637e !important;
 }
 
 
@@ -152,6 +152,16 @@ a.dropdown-item{
     vertical-align: middle;
     margin-left: 8px;
 }
+.form-control{
+    font-family: "Jost",sans-serif !important;
+}
+#details p{
+    font-family: "Jost",sans-serif !important;;
+}
+#details .bg-white{
+    min-height: 150px;
+    max-height: 150px;
+}
 
 @media (min-width: 1200px) {
     .navbar .nav-item .dropdown-menu {
@@ -172,8 +182,9 @@ a.dropdown-item{
     }
 }
 
+
 .dropdown .dropdown-menu a:hover {
-    background: var(--bs-secondary);
+    background: f2f2f2;
     color: var(--bs-primary);
 }
 
@@ -343,6 +354,7 @@ a.dropdown-item{
 .donation .donation-item {
     position: relative;
     overflow: hidden;
+  
     z-index: 1;
 }
 
@@ -451,7 +463,7 @@ a.dropdown-item{
 }
 
 .causes .causes-item .causes-content {
-    background: var(--bs-secondary);
+    background: #f6637e;
     border-color: var(--bs-white);
     border-style: dotted;
     border-top: 0;
@@ -521,17 +533,19 @@ a.dropdown-item{
 
 .event .event-carousel.owl-carousel .owl-nav .owl-prev:hover,
 .event .event-carousel.owl-carousel .owl-nav .owl-next:hover {
-    background: var(--bs-secondary);
+    background: #f6637e;
     color: var(--bs-primary);
 }
 .event .event-carousel .event-item .event-content {
     border-style: dotted;
     border-top: 0; 
     border-color: var(--bs-white); 
-    background: var(--bs-secondary);
+    background: #f6637e;
 }
 /*** Events End ***/
-
+#history p{
+    text-align: justify;
+}
 
 /*** Blog Start ***/
 .blog .blog-item .blog-img {
@@ -590,6 +604,12 @@ a.dropdown-item{
     position: relative;
     overflow: hidden;
     z-index: 1;
+}
+.gallery p{
+    text-align:justify ;
+}
+#involved p{
+    text-align:justify ;
 }
 
 .gallery .gallery-item img {
@@ -692,7 +712,7 @@ a.dropdown-item{
 
 /*** Contact Start ***/
 .contact {
-    background: rgba(249, 195, 123, .4);
+    /* background: rgba(249, 195, 123, .4); */
     border-style: dotted;
     border-color: var(--bs-white);
 }
@@ -786,8 +806,11 @@ a.dropdown-item{
 }
 
 #campusTabPanes .tab-pane .row{
-    padding-top: 9.5rem;
-    padding-bottom: 9.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 5.5rem;
+    max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
 }
 @media(max-width:768px){
     #campusTabs.nav-tabs a.nav-link i{
@@ -809,6 +832,12 @@ a.dropdown-item{
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #extra p{
+    text-align: justify;
   }
   
   .timeline-steps .timeline-step {
