@@ -327,13 +327,13 @@ padding-top: 8.5rem;
     padding-top: 10rem;
 }
 #osr{
-    padding-top: 10rem;
+    padding-top: 10rem !important;
 }
 #jns{
-    padding-top: 10rem;
+    padding-top: 10rem !important;
 }
 #jns{
-    padding-top: 10rem;
+    padding-top: 10rem !important;
 }
 
 /*** Service Start ***/
