@@ -6,6 +6,9 @@
     transition: opacity .8s ease-out, visibility 0s linear .5s;
     z-index: 99999;
  }
+ p{
+    font-family: 'montserrat' !important;
+ }
 
  #spinner.show {
      transition: opacity .8s ease-out, visibility 0s linear .0s;
@@ -725,6 +728,10 @@ padding-top: 5.5rem;
     /* background: rgba(249, 195, 123, .4); */
     border-style: dotted;
     border-color: var(--bs-white);
+}
+.contact a{
+    font-family: "jost", sans-serif;
+    font-size: 18px;
 }
 
 /*** Contact End ***/
