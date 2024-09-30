@@ -35,6 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // Send the email
         $mail->send();
+        
         echo 'Email sent successfully!';
     } catch (Exception $e) {
         echo "Failed to send email. Mailer Error: {$mail->ErrorInfo}";
