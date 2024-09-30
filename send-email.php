@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $mail = new PHPMailer(true);
     try {
         // Server settings
-        $mail->isMail();                                      // Set mailer to use SMTP
+        $mail->isSMTP();                                      // Set mailer to use SMTP
         $mail->Host = 'mail.oleraischools.sc.ke';                       // Specify SMTP server
         $mail->SMTPAuth = true;                               // Enable SMTP authentication
         $mail->Username = 'info@oleraischools.sc.ke';             // SMTP username
