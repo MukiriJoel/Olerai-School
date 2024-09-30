@@ -45,6 +45,7 @@ body {
 .btn {
     font-weight: 600;
     transition: .5s;
+    font-family: "jost",sans-serif;
 }
 
 .btn-square {
@@ -768,6 +769,7 @@ margin-top: 3.5rem;
     line-height: 35px;
     color: var(--bs-body);
     transition: 0.5s;
+    font-family: "jost", sans-serif;
 }
 
 .footer .footer-item a:hover {
