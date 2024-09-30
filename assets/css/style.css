@@ -178,6 +178,9 @@ a.dropdown-item{
         transition: .5s;
         opacity: 0;
     }
+    .gallery .gallery-item img{
+        max-height: 210px;
+    }
 }
 
 @media (max-width: 1200px) {
