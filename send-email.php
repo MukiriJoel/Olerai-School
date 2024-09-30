@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     try {
         // Server settings
         $mail->isSMTP();                                      // Set mailer to use SMTP
-        $mail->Host = 'mail.oleraischools.sc.ke';                       // Specify SMTP server
+        $mail->Host = 'smtp.gmail.com';                       // Specify SMTP server
         $mail->SMTPAuth = true;                               // Enable SMTP authentication
         $mail->Username = 'info@oleraischools.sc.ke';             // SMTP username
         $mail->Password = 'Kenya@1234';              // SMTP password (or App Password for Gmail)
