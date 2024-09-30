@@ -22,7 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mail->Username = 'info@oleraischools.sc.ke';             // SMTP username
         $mail->Password = 'Kenya@1234';              // SMTP password (or App Password for Gmail)
         $mail->SMTPSecure = 'tls';                            // Enable TLS encryption
-        $mail->Port = 465;                                    // TCP port to connect to
+        $mail->Port = 587;                                    // TCP port to connect to
 
         // Recipients
         $mail->setFrom($email, $name);                        // Sender email and name
