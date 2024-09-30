@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
+
     const footerContact =document.querySelectorAll('.footer-item a');
     const modalTitle=document.querySelector('#modalTitle');
     const modalNum=document.querySelector('#modalNum');
@@ -13,5 +14,10 @@ document.addEventListener("DOMContentLoaded", function () {
             modalTitle.append(nameValue);
             modalNum.append(telValue);
         })
-    })
+    });
+
+
+      
+
+
 })
