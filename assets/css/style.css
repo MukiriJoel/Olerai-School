@@ -319,23 +319,23 @@ a.dropdown-item{
 padding-top: 8.5rem;
 }
 #kindergarten{
-    padding-top: 7.5rem;
-margin-top: 3.5rem;
+    padding-top: 3.5rem;
+/* margin-top: 3.5rem; */
 }
 #primary{
-    padding-top: 10rem;
+    padding-top: 3.5rem;
 }
 #junior_school{
-    padding-top: 10rem;
+    padding-top: 3.5rem;
 }
 #osr{
-    padding-top: 11.5rem !important;
+    padding-top: 3.5rem !important;
 }
 #jns{
-    padding-top: 11.5rem !important;
+    padding-top: 3.5rem !important;
 }
 #osk{
-    padding-top: 11.5rem !important;
+    padding-top: 3.5rem !important;
 }
 
 /*** Service Start ***/
