@@ -16,8 +16,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $mail = new PHPMailer(true);
     try {
         // Server settings
-        $mail->isSMTP();                                      // Set mailer to use SMTP
-        $mail->Host = 'smtp.gmail.com';                       // Specify SMTP server
+        $mail->isMail();                                      // Set mailer to use SMTP
+        $mail->Host = 'mail.oleraischools.sc.ke';                       // Specify SMTP server
         $mail->SMTPAuth = true;                               // Enable SMTP authentication
         $mail->Username = 'info@oleraischools.sc.ke';             // SMTP username
         $mail->Password = 'Kenya@1234';              // SMTP password (or App Password for Gmail)
@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // Recipients
         $mail->setFrom($email, $name);                        // Sender email and name
-        $mail->addAddress('info@oleraischools.sc.ke');     // Add a recipient
+        $mail->addAddress('jmukiri535@gmail.com');     // Add a recipient
 
         // Content
         $mail->isHTML(false);                                 // Set email format to plain text
