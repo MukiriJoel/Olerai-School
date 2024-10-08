@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // Recipients
         $mail->setFrom($email, $name);                        // Sender email and name
-        $mail->addAddress('jmukiri535@gmail.com');     // Add a recipient
+        $mail->addAddress('info@oleraischools.sc.ke');     // Add a recipient
 
         // Content
         $mail->isHTML(false);                                 // Set email format to plain text
