@@ -121,6 +121,9 @@ body {
     .topbar {
         display: none;    
     }
+    #extra .d-block img{
+        width: 100% !important;
+    }
 }
 /*** Topbar End ***/
 
