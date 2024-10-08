@@ -166,6 +166,9 @@ a.dropdown-item{
     min-height: 150px;
     max-height: 150px;
 }
+.bg-white a{
+    font-family: 'montserrat';
+}
 
 @media (min-width: 1200px) {
     .navbar .nav-item .dropdown-menu {
