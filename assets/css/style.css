@@ -188,6 +188,14 @@ a.dropdown-item{
         max-height: 210px;
         min-height: 210px;
     }
+    #primary .volunteer-img img{
+        max-height: 320px;
+        min-height: 320px;
+    }
+    #career_day img{
+        max-height: 350px !important;
+        min-height: 350px !important;
+    }
 }
 
 @media (max-width: 1200px) {
