@@ -163,7 +163,7 @@ a.dropdown-item{
     font-family: "Jost",sans-serif !important;
 }
 #details p{
-    font-family: "Jost",sans-serif !important;;
+    font-family: "Jost",sans-serif !important;
 }
 #details .bg-white{
     min-height: 150px;
@@ -171,6 +171,9 @@ a.dropdown-item{
 }
 .bg-white a{
     font-family: 'montserrat';
+}
+select .form-select{
+    font-family: "Jost",sans-serif !important;
 }
 
 @media (min-width: 1200px) {
