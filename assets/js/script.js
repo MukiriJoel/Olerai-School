@@ -16,8 +16,8 @@ document.addEventListener("DOMContentLoaded", function () {
         })
     });
 
-
-    document.getElementById('contactForm').addEventListener('submit', function (event) {
+    
+    document.getElementById('applicationForm').addEventListener('submit', function (event) {
         event.preventDefault(); // Prevent the form from submitting normally
 
         // Create a new FormData object to hold form data
