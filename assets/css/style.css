@@ -176,6 +176,38 @@ select .form-select{
     font-family: "Jost",sans-serif !important;
 }
 
+/* floating .btn */
+html {
+    scroll-behavior: smooth;
+  }
+  
+  .floatlink:hover {
+    color: #ffffff;
+  }
+  
+  .floatlink {
+    box-shadow: 1px 1px 0px 1px rgba(0, 0, 0, .15), -1px -1px 0px 1px rgba(0, 0, 0, .15);
+    width: 65px;
+    height: 65px;
+    bottom: 2px;
+    color: #ffffff;
+    font-size: 1.7em;
+    text-align: center;
+    background-color: #24cc63;
+    border-radius: 10px 10px 10px 0px;
+    position: fixed;
+    padding-top: 4px;
+    z-index: 2;
+    /*align-items: center;*/
+  }
+  
+  #whatsapp-link {
+    left: 25px;
+    bottom: 20px;
+  }
+  
+  
+
 @media (min-width: 1200px) {
     .navbar .nav-item .dropdown-menu {
         display: block;
