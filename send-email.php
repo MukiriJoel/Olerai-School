@@ -16,13 +16,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $mail = new PHPMailer(true);
     try {
         // Server settings
-        $mail->isMail();                                      // Set mailer to use SMTP
-        $mail->Host = 'mail.oleraischools.sc.ke';                       // Specify SMTP server
+        $mail->isSMTP();                                      // Set mailer to use SMTP
+        $mail->Host = 'smtp-mail.outlook.com';                       // Specify SMTP server
         $mail->SMTPAuth = true;                               // Enable SMTP authentication
         $mail->Username = 'info@oleraischools.sc.ke';             // SMTP username
         $mail->Password = 'Kenya@1234';              // SMTP password (or App Password for Gmail)
-        $mail->SMTPSecure = 'ssl';                            // Enable TLS encryption
-        $mail->Port = 465;                                    // TCP port to connect to
+        $mail->SMTPSecure = 'tls';                            // Enable TLS encryption
+        $mail->Port = 587;                                    // TCP port to connect to
 
         // Recipients
         $mail->setFrom($email, $name);                        // Sender email and name
