@@ -20,7 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mail->Host = 'smtp-mail.outlook.com';                       // Specify SMTP server
         $mail->SMTPAuth = true;                               // Enable SMTP authentication
         $mail->Username = 'info@oleraischools.sc.ke';             // SMTP username
-        $mail->Password = 'Kenya@1234';              // SMTP password (or App Password for Gmail)
+        $mail->Password = '!DGR?je4821';              // SMTP password (or App Password for Gmail)
         $mail->SMTPSecure = 'tls';                            // Enable TLS encryption
         $mail->Port = 587;                                    // TCP port to connect to
 
