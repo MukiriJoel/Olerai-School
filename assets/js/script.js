@@ -17,12 +17,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
        
-      const advertModal = new bootstrap.Modal(document.querySelector('#advertModal'));
+    //   const advertModal = new bootstrap.Modal(document.querySelector('#advertModal'));
       
-      console.log(advertModal)
-      setTimeout(() => {
-        advertModal.show();
-    }, 1000);
+    //   console.log(advertModal)
+    //   setTimeout(() => {
+    //     advertModal.show();
+    // }, 1000);
     
     document.getElementById('applicationForm').addEventListener('submit', function (event) {
         event.preventDefault(); // Prevent the form from submitting normally
