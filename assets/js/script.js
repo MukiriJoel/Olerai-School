@@ -24,31 +24,52 @@ document.addEventListener("DOMContentLoaded", function () {
     //     advertModal.show();
     // }, 1000);
     
-    document.getElementById('applicationForm').addEventListener('submit', function (event) {
-        event.preventDefault(); // Prevent the form from submitting normally
+   document.getElementById('applicationForm').addEventListener('submit', function (event) {
+    event.preventDefault();
 
-        // Create a new FormData object to hold form data
-        var formData = new FormData(this);
+    const responseDiv = document.getElementById('response');
+    const submitButton = this.querySelector('button[type="submit"]');
+    
+    // Disable button and show loading state
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+    responseDiv.innerHTML = '<div class="alert alert-info">Sending your application...</div>';
 
-        // Create an AJAX request
-        var xhr = new XMLHttpRequest();
-        xhr.open('POST', 'send-email.php', true);
+    // Create FormData object
+    const formData = new FormData(this);
 
-        // Define what happens on successful data submission
-        xhr.onload = function () {
-            if (xhr.status === 200) {
-                // Display the response from the server
-                document.getElementById('response').innerHTML = xhr.responseText;
+    // Create AJAX request
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', 'send-email.php', true);
+
+    xhr.onload = function () {
+        // Re-enable button
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit';
+        
+        if (xhr.status === 200) {
+            const response = xhr.responseText;
+            
+            if (response.includes('success')) {
+                responseDiv.innerHTML = '<div class="alert alert-success">✓ Application submitted successfully! We will contact you soon.</div>';
+                // Reset form on success
+                document.getElementById('applicationForm').reset();
             } else {
-                // If it fails, display the error
-                document.getElementById('response').innerHTML = 'Failed to send email. Status: ' + xhr.status;
+                responseDiv.innerHTML = '<div class="alert alert-danger">✗ ' + response + '</div>';
             }
-        };
+        } else {
+            responseDiv.innerHTML = '<div class="alert alert-danger">✗ Failed to send application. Please try again</div>';
+        }
+    };
 
-        // Send the FormData via AJAX
-        xhr.send(formData);
+    xhr.onerror = function () {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit';
+        responseDiv.innerHTML = '<div class="alert alert-danger">✗ Network error. Please check your connection and try again.</div>';
+    };
 
-    });
+    xhr.send(formData);
+});
 
 
   
