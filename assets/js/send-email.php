@@ -4,7 +4,6 @@ require 'vendor/autoload.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
-require 'config.php';
 
 // Only process POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -43,30 +42,41 @@ if (!empty($fatherEmail) && !filter_var($fatherEmail, FILTER_VALIDATE_EMAIL)) {
 $mail = new PHPMailer(true);
 
 try {
-    // Server settings
+    // Server settings - MUST come before setFrom()
     $mail->isSMTP();
-    $mail->Host = 'smtp.office365.com';  // Microsoft 365 SMTP server
+    $mail->Host = 'smtp.office365.com';
     $mail->SMTPAuth = true;
     $mail->Username = 'info@oleraischools.sc.ke';
-    
-    // IMPORTANT: Use environment variable for password (see setup instructions below)
     $mail->Password = SMTP_PASSWORD;
-    
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port = 587;
     
-    // Optional: For debugging (remove in production)
-    // $mail->SMTPDebug = 2;
+    // Disable certificate verification (only if having SSL issues)
+    $mail->SMTPOptions = array(
+        'ssl' => array(
+            'verify_peer' => false,
+            'verify_peer_name' => false,
+            'allow_self_signed' => true
+        )
+    );
+    
+    // Optional: Enable verbose debug output (comment out in production)
+    $mail->SMTPDebug = 2;
+    $mail->Debugoutput = function($str, $level) { error_log("SMTP: $str"); };
 
-    // Recipients
-    $mail->setFrom('info@oleraischools.sc.ke', 'Olerai Schools Application Form');
+    // Recipients - setFrom MUST match SMTP username for Microsoft 365
+    $mail->setFrom('info@oleraischools.sc.ke', 'Olerai Schools - Admissions');
     $mail->addAddress('info@oleraischools.sc.ke', 'Admissions Office');
     
-    // Add parent emails as CC (optional)
+    // Add parent email as reply-to
     $mail->addReplyTo($motherEmail, $motherName);
+    if (!empty($fatherEmail)) {
+        $mail->addReplyTo($fatherEmail, $fatherName);
+    }
 
     // Email content
     $mail->isHTML(true);
+    $mail->CharSet = 'UTF-8';
     $mail->Subject = "New Application: $learnerName - $campus";
     
     // Create formatted email body
@@ -74,17 +84,18 @@ try {
     <html>
     <head>
         <style>
-            body { font-family: Arial, sans-serif; line-height: 1.6; }
-            .header { background-color: #4CAF50; color: white; padding: 15px; }
-            .content { padding: 20px; }
-            .field { margin-bottom: 15px; }
-            .label { font-weight: bold; color: #333; }
-            .section { margin-top: 20px; border-top: 2px solid #eee; padding-top: 15px; }
+            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+            .header { background-color: #4CAF50; color: white; padding: 15px; text-align: center; }
+            .content { padding: 20px; background-color: #f9f9f9; }
+            .field { margin-bottom: 12px; padding: 8px; background: white; border-left: 3px solid #4CAF50; }
+            .label { font-weight: bold; color: #2c5e2e; display: inline-block; width: 150px; }
+            .section { margin-top: 25px; border-top: 2px solid #ddd; padding-top: 15px; }
+            .section h3 { color: #4CAF50; margin-bottom: 15px; }
         </style>
     </head>
     <body>
         <div class='header'>
-            <h2>New Student Application</h2>
+            <h2>📝 New Student Application</h2>
         </div>
         <div class='content'>
             <h3>Learner Information</h3>
@@ -98,27 +109,27 @@ try {
                 <h3>Mother's Information</h3>
                 <div class='field'><span class='label'>Name:</span> $motherName</div>
                 <div class='field'><span class='label'>Phone:</span> $motherPhone</div>
-                <div class='field'><span class='label'>Email:</span> $motherEmail</div>
+                <div class='field'><span class='label'>Email:</span> <a href='mailto:$motherEmail'>$motherEmail</a></div>
             </div>
             
             <div class='section'>
                 <h3>Father's Information</h3>
                 <div class='field'><span class='label'>Name:</span> $fatherName</div>
                 <div class='field'><span class='label'>Phone:</span> $fatherPhone</div>
-                <div class='field'><span class='label'>Email:</span> $fatherEmail</div>
+                <div class='field'><span class='label'>Email:</span> <a href='mailto:$fatherEmail'>$fatherEmail</a></div>
             </div>
             
             <div class='section'>
-                <p><em>Submitted on: " . date('F j, Y, g:i a') . "</em></p>
+                <p style='text-align: center; color: #666;'><em>Submitted on: " . date('F j, Y, g:i a') . "</em></p>
             </div>
         </div>
     </body>
     </html>
     ";
     
-    // Plain text version for email clients that don't support HTML
+    // Plain text version
     $mail->AltBody = "
-New Student Application
+NEW STUDENT APPLICATION
 
 Learner Information:
 - Name: $learnerName
@@ -140,11 +151,17 @@ Father's Information:
 Submitted on: " . date('F j, Y, g:i a');
 
     // Send email
-    $mail->send();
-    echo 'success';
+    if ($mail->send()) {
+        echo 'success';
+    } else {
+        throw new Exception('Failed to send email');
+    }
     
 } catch (Exception $e) {
+    // Log error for debugging
     error_log("PHPMailer Error: {$mail->ErrorInfo}");
-    echo "Failed to send application. Please try again or contact us at info@oleraischools.sc.ke";
+    
+    // Return user-friendly error
+    echo "Failed to send application. Error: {$mail->ErrorInfo}";
 }
 ?>
