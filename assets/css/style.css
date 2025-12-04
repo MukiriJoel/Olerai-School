@@ -921,7 +921,7 @@ padding-top: 8.5rem;
         padding-top: 174px;
     }
     #advertModal .modal-dialog{
-        top:25%;
+        top:2%;
     }
 }
 
@@ -933,7 +933,7 @@ padding-top: 8.5rem;
 @media (min-width: 576px) {
     #advertModal .modal-dialog{
         max-width: 80vw !important;
-        top:10%;
+        top:2%;
     }
    
 } 
