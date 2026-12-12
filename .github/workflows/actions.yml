@@ -11,12 +11,11 @@ jobs:
     steps:
     - name: 🔐 Check deploy secrets
       env:
-        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
         FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
       run: |
         missing=0
-        for name in FTP_USERNAME FTP_PASSWORD SMTP_PASSWORD; do
+        for name in FTP_PASSWORD SMTP_PASSWORD; do
           if [ -z "${!name}" ]; then
             echo "::error::Missing secret $name. Add it in GitHub: Settings > Secrets and variables > Actions"
             missing=1
@@ -52,7 +51,8 @@ jobs:
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       with:
         server: ftp.oleraischools.sc.ke
-        username: ${{ secrets.FTP_USERNAME }}
+        # Not a secret: this is the FTP account shown in cPanel > FTP Accounts.
+        username: dev@oleraischools.sc.ke
         password: ${{ secrets.FTP_PASSWORD }}
         port: 21
         protocol: ftps
