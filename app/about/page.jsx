@@ -14,7 +14,7 @@ export default function AboutPage() {
             </h1>
           </div>
           <p data-aos="fade-up" className="mb-0 px-5" style={{ textAlign: "justify" }}>
-            Olerai Schools derives its name from the ubiquitous Olerai (Acacia) tree that adorns the Ngong hills and the surrounding plains of Kajiado. Founded in 1984 Olerai Schools is a group of schools that consists of two campuses in Ongata Rongai and Kiserian covering Kindergarten to Junior School Education (Playgroup – Grade 9). Plans are underway to expand to Senior School in both campuses.
+            Olerai Schools derives its name from the ubiquitous Olerai (Acacia) tree that adorns the Ngong hills and the surrounding plains of Kajiado. Founded in 1984 Olerai Schools is a group of schools that consists of two campuses in Ongata Rongai and Kiserian covering Kindergarten to Senior School Education (Playgroup – Grade 12).
             <br />
             <br />
             Olerai Schools has distinguished itself as a center of excellence with a strong track record of high performance. Today, our alumni can be found excelling in all key and emerging industries across the globe. Leveraging on 40 years of experience, Olerai Schools offers the competency based curriculum (CBC) curriculum and a conductive learning environment with a key focus on raising an all-round learner who makes a positive impact on society.
