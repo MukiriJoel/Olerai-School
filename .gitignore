@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+node_modules
+
+# Secrets: config.php is written by the deploy workflow from the SMTP_PASSWORD secret
+public/assets/js/config.php

@@ -1,0 +1,7 @@
+/* Small overrides added during the Next.js move. The main styles live in
+   public/assets/css/style.css, loaded from app/layout.jsx. */
+
+/* The first home-page slide sits its caption higher than the 110% set in style.css. */
+.carousel-header #carouselId .carousel-inner .carousel-item .carousel-caption h4.caption-first {
+  margin-top: 85% !important;
+}

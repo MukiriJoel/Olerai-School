@@ -1,4 +1,4 @@
-on: 
+on:
     push:
       branches:
         - master
@@ -11,7 +11,32 @@ jobs:
     steps:
     - name: 🚚 Get latest code
       uses: actions/checkout@v4.1.1
-    
+
+    - name: ⚙️ Set up Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+
+    - name: 🏗️ Build static site
+      run: |
+        npm ci
+        npm run build
+        # The PHP mailer needs Composer's vendor folder next to the built site, as before.
+        cp -R vendor out/vendor
+
+    - name: 🔑 Write mailer config from secret
+      env:
+        SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      run: |
+        # Stop rather than deploy an empty password over the working one.
+        if [ -z "$SMTP_PASSWORD" ]; then
+          echo "::error::Add the SMTP_PASSWORD secret in GitHub: Settings > Secrets and variables > Actions"
+          exit 1
+        fi
+        # var_export quotes the value safely for PHP, whatever characters it contains.
+        php -r 'echo "<?php\ndefine(\"SMTP_PASSWORD\", " . var_export(getenv("SMTP_PASSWORD"), true) . ");\n";' > out/assets/js/config.php
+
     - name: 📂 Sync files
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       with:
@@ -20,4 +45,4 @@ jobs:
         password: ${{ secrets.ftp_password }}
         port: 21
         protocol: ftps
-  
+        local-dir: ./out/
