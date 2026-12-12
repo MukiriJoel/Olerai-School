@@ -9,11 +9,26 @@ jobs:
     name: 🎉 Deploy
     runs-on: ubuntu-latest
     steps:
+    - name: 🔐 Check deploy secrets
+      env:
+        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      run: |
+        missing=0
+        for name in FTP_USERNAME FTP_PASSWORD SMTP_PASSWORD; do
+          if [ -z "${!name}" ]; then
+            echo "::error::Missing secret $name. Add it in GitHub: Settings > Secrets and variables > Actions"
+            missing=1
+          fi
+        done
+        exit $missing
+
     - name: 🚚 Get latest code
-      uses: actions/checkout@v4.1.1
+      uses: actions/checkout@v5
 
     - name: ⚙️ Set up Node
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v5
       with:
         node-version: 22
         cache: npm
@@ -29,11 +44,7 @@ jobs:
       env:
         SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
       run: |
-        # Stop rather than deploy an empty password over the working one.
-        if [ -z "$SMTP_PASSWORD" ]; then
-          echo "::error::Add the SMTP_PASSWORD secret in GitHub: Settings > Secrets and variables > Actions"
-          exit 1
-        fi
+        # (The first step already stopped the run if this secret is missing.)
         # var_export quotes the value safely for PHP, whatever characters it contains.
         php -r 'echo "<?php\ndefine(\"SMTP_PASSWORD\", " . var_export(getenv("SMTP_PASSWORD"), true) . ");\n";' > out/assets/js/config.php
 
@@ -41,8 +52,8 @@ jobs:
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       with:
         server: ftp.oleraischools.sc.ke
-        username: ${{ secrets.ftp_username }}
-        password: ${{ secrets.ftp_password }}
+        username: ${{ secrets.FTP_USERNAME }}
+        password: ${{ secrets.FTP_PASSWORD }}
         port: 21
         protocol: ftps
         local-dir: ./out/
