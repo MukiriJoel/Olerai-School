@@ -1,0 +1,12 @@
+# Never show directory listings ("Index of /...") for folders without an index.html.
+Options -Indexes
+
+# Show the site's own 404 page.
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Old links from the pre-Next.js site (e.g. /Clubs.html, /admissions.html) now live at
+# /Clubs/, /admissions/. Redirect them permanently, unless a real .html file exists (e.g. soon.html, 404.html).
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.+)\.html$ /$1/ [R=301,L]
