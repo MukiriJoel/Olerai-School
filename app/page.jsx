@@ -1,9 +1,9 @@
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import AdvertModal from "@/components/AdvertModal";
 import CarouselAutoplay from "@/components/CarouselAutoplay";
 
-// The root page sits beside the layout, so the "%s - Olerai Schools" template does not apply here.
-export const metadata = { title: { absolute: "Home - Olerai Schools" } };
+export const metadata = pageMetadata({ title: "Home - Olerai Schools", path: "/" });
 
 export default function HomePage() {
   return (

@@ -9,23 +9,18 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import BackToTop from "@/components/BackToTop";
 import ClientScripts from "@/components/ClientScripts";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata, SITE_NAME } from "@/lib/metadata";
 
-const description =
-  "Olerai Schools Founded in 1984 is a group of schools that consists of two campuses in Ongata Rongai and Kiserian covering Kindergarten to Junior School Education (Playgroup – Grade 9). Plans are underway to expand to Senior School in both campuses School in both campuses for admission of Grade 10 in January 2026.";
 const keywords =
   "olerai schools, olerai rongai, olerai kiserian, olerai kindergarten, olerai upper primary, olerai lower primary, olerai junior school, olerai boarding, olerai education kenya, olerai kenya, olerai staff, olerai campuses, olerai joliday nursery";
-const shareImage = "/assets/img/logo/olerai official logo_meta.png";
 
-// Shared <head> tags. Each page only sets its own `title`, e.g. "About Us" -> "About Us - Olerai Schools".
+// Shared <head> tags. Each page sets its own title, URL and share preview with pageMetadata() (lib/metadata.js).
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { template: "%s - Olerai Schools", default: "Olerai Schools" },
-  description,
+  ...pageMetadata({ title: SITE_NAME, path: "/" }),
   keywords,
   robots: { index: true, follow: true },
   icons: { icon: "/assets/img/logo/olerai official logo.png" },
-  openGraph: { type: "website", url: SITE_URL, title: "Olerai Schools", description, images: [shareImage] },
-  twitter: { card: "summary_large_image", title: "Olerai Schools", description, images: [shareImage] },
 };
 
 export const viewport = {

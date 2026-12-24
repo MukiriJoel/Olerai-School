@@ -1,7 +1,8 @@
+import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "@/components/ContactForm";
 import PageHeader from "@/components/PageHeader";
 
-export const metadata = { title: "Contact" };
+export const metadata = pageMetadata({ title: "Contact", path: "/contact/" });
 
 export default function ContactPage() {
   return (
