@@ -1,6 +1,7 @@
+import { pageMetadata } from "@/lib/metadata";
 import PageHeader from "@/components/PageHeader";
 
-export const metadata = { title: "Admissions" };
+export const metadata = pageMetadata({ title: "Admissions", path: "/admissions/" });
 
 export default function AdmissionsPage() {
   return (
